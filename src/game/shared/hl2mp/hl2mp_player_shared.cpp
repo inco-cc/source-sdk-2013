@@ -20,6 +20,8 @@
 
 extern ConVar sv_footsteps;
 
+ConVar hl2mp_allow_forced_footsteps_crouching( "hl2mp_allow_forced_footsteps_crouching", "1", FCVAR_REPLICATED, "Allow footstep sounds to play while crouching when they are forced (e.g. jumping, hard landing)" );
+
 const char *g_ppszPlayerSoundPrefixNames[PLAYER_SOUNDS_MAX] =
 {
 	"NPC_Citizen",
@@ -79,7 +81,7 @@ void CHL2MP_Player::PlayStepSound( Vector &vecOrigin, surfacedata_t *psurface, f
 		return;
 #endif
 
-	if ( GetFlags() & FL_DUCKING )
+	if ( GetFlags() & FL_DUCKING && ( !force || !hl2mp_allow_forced_footsteps_crouching.GetBool() ) )
 		return;
 
 	m_Local.m_nStepside = !m_Local.m_nStepside;
